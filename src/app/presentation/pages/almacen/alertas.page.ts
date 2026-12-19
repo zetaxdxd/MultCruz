@@ -4,6 +4,7 @@ import { Producto } from '../../../core/domain/models';
 import { mensajeAlerta } from '../../../core/domain/reglas';
 import { ConsejoComponent } from '../../shared/consejo.component';
 import { IconoComponent } from '../../shared/icono.component';
+import { OsitoComponent } from '../../shared/osito.component';
 import { AvisoService } from '../../shared/aviso.service';
 import { PIPES } from '../../shared/formato';
 import { TIENDA } from '../../shared/tienda';
@@ -11,7 +12,7 @@ import { ProductoHojaComponent } from './producto-hoja.component';
 
 @Component({
   selector: 'app-alertas',
-  imports: [ConsejoComponent, IconoComponent, ProductoHojaComponent, ...PIPES],
+  imports: [ConsejoComponent, IconoComponent, OsitoComponent, ProductoHojaComponent, ...PIPES],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="cab-pagina">
@@ -41,7 +42,7 @@ import { ProductoHojaComponent } from './producto-hoja.component';
       </article>
     } @empty {
       <div class="vacio tarjeta">
-        <span class="ok-grande"><app-icono nombre="check" [tam]="34" /></span>
+        <app-osito forma="completo" [tam]="90" />
         <h3>Todo en orden</h3>
         <p>Ningún producto tiene 10 o menos unidades.</p>
       </div>

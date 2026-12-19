@@ -3,19 +3,17 @@ import { Router } from '@angular/router';
 import { Rol } from '../../core/domain/models';
 import { SesionService } from '../../application/sesion.service';
 import { IconoComponent } from '../shared/icono.component';
-import { FresaComponent } from '../shared/fresa.component';
+import { OsitoComponent } from '../shared/osito.component';
 import { TIENDA } from '../shared/tienda';
 
 @Component({
   selector: 'app-login',
-  imports: [IconoComponent, FresaComponent],
+  imports: [IconoComponent, OsitoComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="login">
       <header class="login-hero">
-        <div class="logo">
-          <app-fresa [tam]="54" />
-        </div>
+        <div class="mascota"><app-osito forma="completo" [tam]="92" /></div>
         <h1>{{ tienda.nombre }} <span>{{ tienda.apellido }}</span></h1>
         <p>{{ tienda.lema }}</p>
       </header>

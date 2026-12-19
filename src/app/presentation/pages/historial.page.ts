@@ -5,6 +5,7 @@ import { Movimiento } from '../../core/domain/models';
 import { claveDia, hace, inicioDelDia } from '../../core/domain/fechas';
 import { AvisoService } from '../shared/aviso.service';
 import { IconoComponent } from '../shared/icono.component';
+import { OsitoComponent } from '../shared/osito.component';
 import { PIPES, soles } from '../shared/formato';
 
 type Periodo = 1 | 7 | 30;
@@ -12,7 +13,7 @@ type Periodo = 1 | 7 | 30;
 /** Historial de ventas. El dueño ve 1/7/30 días y puede anular; el vendedor solo ve hoy. */
 @Component({
   selector: 'app-historial',
-  imports: [IconoComponent, ...PIPES],
+  imports: [IconoComponent, OsitoComponent, ...PIPES],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="cab-pagina">
@@ -54,7 +55,7 @@ type Periodo = 1 | 7 | 30;
       </section>
     } @empty {
       <div class="vacio tarjeta">
-        <app-icono nombre="recibo" [tam]="36" />
+        <app-osito forma="completo" [tam]="80" />
         <p>Todavía no hay ventas en este periodo.</p>
       </div>
     }

@@ -2,17 +2,21 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { InventarioService } from '../../../application/inventario.service';
 import { IconoComponent } from '../../shared/icono.component';
+import { OsitoComponent } from '../../shared/osito.component';
 import { PIPES } from '../../shared/formato';
 import { TIENDA } from '../../shared/tienda';
 
 @Component({
   selector: 'app-inicio',
-  imports: [RouterLink, IconoComponent, ...PIPES],
+  imports: [RouterLink, IconoComponent, OsitoComponent, ...PIPES],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="saludo">
-      <h1>{{ saludo() }}, {{ tienda.dueno }}</h1>
-      <p>Así va tu tienda hoy</p>
+      <div>
+        <h1>{{ saludo() }}, {{ tienda.dueno }}</h1>
+        <p>Así va tu tienda hoy</p>
+      </div>
+      <app-osito forma="saluda" [tam]="64" />
     </section>
 
     <div class="kpis">
@@ -30,7 +34,7 @@ import { TIENDA } from '../../shared/tienda';
 
     @if (inv.productos().length === 0) {
       <div class="vacio tarjeta">
-        <app-icono nombre="caja" [tam]="40" />
+        <app-osito forma="completo" [tam]="90" />
         <h3>Aún no hay productos</h3>
         <p>Empieza registrando lo que trajiste de Tarapoto.</p>
         <a routerLink="/almacen/nuevo" class="btn btn-primario">Crear primer producto</a>

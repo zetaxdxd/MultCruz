@@ -47,6 +47,7 @@ body {
   background:
     radial-gradient(circle at 0% 0%, #ffe3ee 0, transparent 42%),
     radial-gradient(circle at 100% 35%, #f2e8ff 0, transparent 38%),
+    url("/fondo-osito.svg") 0 0 / 200px 200px repeat,
     var(--fondo);
   background-attachment: fixed;
   color: var(--tinta);
@@ -84,11 +85,14 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
   background-size: 12px 12px;
 }
 .login-hero > * { position: relative; }
-.logo {
-  width: 84px; height: 84px; border-radius: 30px; margin: 0 auto 14px;
-  background: #fff; display: grid; place-items: center;
+.mascota {
+  width: 132px; height: 132px; border-radius: 50%; margin: 0 auto 12px;
+  background: #fff; display: grid; place-items: center; overflow: hidden; padding-top: 4px;
   box-shadow: 0 6px 0 rgba(0, 0, 0, .06), 0 10px 24px rgba(125, 95, 201, .3);
+  animation: flotar 3.2s ease-in-out infinite;
 }
+@keyframes flotar { 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .mascota { animation: none; } }
 .login-hero h1 { font-size: 1.9rem; font-weight: 900; letter-spacing: -.01em; }
 .login-hero h1 span { color: #fff2a8; }
 .login-hero p { margin-top: 6px; opacity: .92; font-weight: 600; }
@@ -144,7 +148,7 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
 .barra-marca b { display: block; font-size: 1.02rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .barra-marca small { opacity: .9; font-size: .8rem; font-weight: 700; }
 .barra-logo {
-  width: 40px; height: 40px; border-radius: 14px; background: #fff; flex: none;
+  width: 42px; height: 42px; border-radius: 50%; background: #fff; flex: none;
   display: grid; place-items: center; box-shadow: 0 3px 0 rgba(0, 0, 0, .08);
 }
 .barra-acciones { display: flex; gap: 8px; flex: none; }
@@ -195,6 +199,13 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
 .tarjeta .titulo-sec { margin-bottom: 10px; }
 .cab-pagina { display: flex; flex-direction: column; gap: 4px; }
 .cab-pagina h1, .saludo h1 { font-size: 1.45rem; font-weight: 900; }
+.saludo {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: linear-gradient(120deg, #fff 0%, var(--rosa-claro) 100%);
+  border: 1.5px solid var(--borde); border-radius: var(--radio); padding: 14px 16px; box-shadow: var(--sombra);
+}
+.saludo > div { min-width: 0; }
+.saludo app-osito { flex: none; margin: -6px -2px -14px 0; }
 .saludo p { color: var(--tenue); margin-top: 2px; font-weight: 600; }
 
 .btn {
@@ -331,7 +342,7 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
 .consejo[data-tono=no-comprar] { background: #fff1f5; border-color: #ffd0de; }
 .consejo-cab { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .consejo-ia {
-  display: inline-flex; align-items: center; gap: 4px; font-size: .7rem; font-weight: 900; text-transform: uppercase; letter-spacing: .05em;
+  display: inline-flex; align-items: center; gap: 5px; font-size: .7rem; font-weight: 900; text-transform: uppercase; letter-spacing: .05em;
   color: #fff; background: linear-gradient(120deg, var(--lila), var(--fresa)); padding: 3px 9px; border-radius: 99px;
 }
 .consejo-cab strong { font-size: .95rem; font-weight: 800; flex: 1; min-width: 0; }

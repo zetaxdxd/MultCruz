@@ -3,7 +3,7 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { SesionService } from '../../application/sesion.service';
 import { InventarioService } from '../../application/inventario.service';
 import { IconoComponent } from '../shared/icono.component';
-import { FresaComponent } from '../shared/fresa.component';
+import { OsitoComponent } from '../shared/osito.component';
 import { TIENDA } from '../shared/tienda';
 
 interface ItemNav {
@@ -16,12 +16,12 @@ interface ItemNav {
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, IconoComponent, FresaComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, IconoComponent, OsitoComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="barra">
       <div class="barra-marca">
-        <span class="barra-logo"><app-fresa [tam]="28" /></span>
+        <span class="barra-logo"><app-osito [tam]="32" /></span>
         <div>
           <b>{{ tienda.nombre }} {{ tienda.apellido }}</b>
           <small>{{ esAlmacen() ? 'Almacén' : 'Ventas' }}</small>

@@ -1,16 +1,17 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { Analisis } from '../../core/domain/asesor';
 import { IconoComponent } from './icono.component';
+import { OsitoComponent } from './osito.component';
 
 /** Mensaje del asistente debajo de una alerta. Se queda hasta que el dueño lo cierre. */
 @Component({
   selector: 'app-consejo',
-  imports: [IconoComponent],
+  imports: [IconoComponent, OsitoComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="consejo" [attr.data-tono]="analisis().tono">
       <div class="consejo-cab">
-        <span class="consejo-ia"><app-icono nombre="chispa" [tam]="16" /> Asistente Cruz</span>
+        <span class="consejo-ia"><app-osito [tam]="18" /> Osito Cruz</span>
         <strong>{{ analisis().titulo }}</strong>
         @if (cerrable()) {
           <button type="button" class="consejo-cerrar" (click)="cerrar.emit()" aria-label="Cerrar consejo">
