@@ -72,10 +72,13 @@ create policy "ver movimientos" on public.movimientos
   for select to authenticated using (public.mi_rol() is not null);
 
 -- El stock NO se puede tocar directamente: solo con las funciones de abajo.
-revoke update on public.productos from authenticated, anon;
+-- Permisos explícitos (no dependen de "Grant API access to new tables automatically").
+revoke all on public.perfiles, public.productos, public.movimientos from anon, authenticated;
+grant usage on schema public to authenticated;
+grant select on public.perfiles, public.productos, public.movimientos to authenticated;
 grant update (nombre, precio, categoria, ubicacion) on public.productos to authenticated;
-revoke insert, update, delete on public.movimientos from authenticated, anon;
-revoke insert, update, delete on public.perfiles from authenticated, anon;
+grant delete on public.productos to authenticated;
+grant execute on function public.mi_rol() to authenticated;
 
 -- ---------- Operaciones (atómicas: dos celulares a la vez no descuadran el stock) ----------
 
