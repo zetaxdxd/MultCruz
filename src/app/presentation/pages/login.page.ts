@@ -3,21 +3,18 @@ import { Router } from '@angular/router';
 import { Rol } from '../../core/domain/models';
 import { SesionService } from '../../application/sesion.service';
 import { IconoComponent } from '../shared/icono.component';
+import { FresaComponent } from '../shared/fresa.component';
 import { TIENDA } from '../shared/tienda';
 
 @Component({
   selector: 'app-login',
-  imports: [IconoComponent],
+  imports: [IconoComponent, FresaComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="login">
       <header class="login-hero">
         <div class="logo">
-          <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
-            <path d="M14 18h20l-2 22H16z" fill="#fff" opacity=".95" />
-            <path d="M19 18v-3a5 5 0 0 1 10 0v3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" />
-            <path d="M24 24v10M19 29h10" stroke="#c2410c" stroke-width="3.2" stroke-linecap="round" />
-          </svg>
+          <app-fresa [tam]="54" />
         </div>
         <h1>{{ tienda.nombre }} <span>{{ tienda.apellido }}</span></h1>
         <p>{{ tienda.lema }}</p>

@@ -14,7 +14,8 @@ export class AvisoService {
 
   mostrar(texto: string, tipo: Aviso['tipo'] = 'ok', ms = 3200): void {
     const aviso = { id: ++this.n, texto, tipo };
-    this.avisos.update((a) => [...a, aviso]);
+    // Máximo 2 a la vez para no tapar la pantalla.
+    this.avisos.update((a) => [...a.slice(-1), aviso]);
     setTimeout(() => this.avisos.update((a) => a.filter((x) => x.id !== aviso.id)), ms);
   }
 

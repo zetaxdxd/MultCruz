@@ -34,6 +34,7 @@ type Periodo = 1 | 7 | 30;
     </div>
 
     @for (g of grupos(); track g.dia) {
+      <section class="dia-grupo">
       <h3 class="dia-cab"><span>{{ g.dia | nombreDia }}</span><b>{{ g.total | soles }}</b></h3>
       <ul class="ventas">
         @for (v of g.ventas; track v.id) {
@@ -50,6 +51,7 @@ type Periodo = 1 | 7 | 30;
           </li>
         }
       </ul>
+      </section>
     } @empty {
       <div class="vacio tarjeta">
         <app-icono nombre="recibo" [tam]="36" />

@@ -21,7 +21,7 @@ import { ProductoHojaComponent } from './producto-hoja.component';
 
     @if (inv.alertas().length) {
       <button type="button" class="btn btn-primario btn-bloque" (click)="compartirLista()">
-        <app-icono nombre="lista" [tam]="20" /> Armar lista de compras para Tarapoto
+        <app-icono nombre="lista" [tam]="20" /> Lista de compras para Tarapoto
       </button>
     }
 

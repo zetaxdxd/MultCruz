@@ -54,8 +54,8 @@
       "purpose": "maskable any"
     }
   ],
-  "theme_color": "#c2410c",
-  "background_color": "#f7f3ee",
+  "theme_color": "#f78fb8",
+  "background_color": "#fff6f9",
   "description": "Inventario y ventas de Multiservicios Cruz",
   "lang": "es"
 }
