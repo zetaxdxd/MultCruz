@@ -1,0 +1,14 @@
+# Render → New → Blueprint (o Static Site) lee este archivo.
+services:
+  - type: web
+    runtime: static
+    name: multiservicios-cruz
+    buildCommand: npm ci && npx ng build
+    staticPublishPath: dist/multiservicios-cruz/browser
+    headers:
+      - path: /ngsw-worker.js
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
