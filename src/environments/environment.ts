@@ -8,8 +8,8 @@
  */
 export const environment = {
   supabase: {
-    url: '',
-    anonKey: '',
+    url: 'https://rfimzkcnudiuftnleyak.supabase.co',
+    anonKey: 'sb_publishable_sN6-31XrgtAn_SziP2EZjA_Ucn88OaN',
   },
   /** Correos de los dos usuarios creados en Supabase → Authentication → Users. */
   usuarios: {
